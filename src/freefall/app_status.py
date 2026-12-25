@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 STATUS_FILE = Path("Library/Application Support/Freefall/readiness.json")
-APP_PLACES = (Path("/Applications/Freefall.app"), Path("Applications/Freefall.app"))
+APP_PLACES = (Path("/Applications/Ask Scorpion.app"), Path("Applications/Ask Scorpion.app"))
 SETTINGS = "System Settings > Privacy & Security"
 DEVICE_CONTROL_PAGE = "Device Control and Data Access"
 
