@@ -1,0 +1,42 @@
+name: Build Mac app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-mac
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and package
+        run: sh .ci/build.sh
+      - name: Start the app and take pictures
+        run: sh .ci/check.sh
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$GITHUB_RUN_NUMBER" out/Ask-Scorpion-mac-apple-chip.zip \
+            --title "Ask Scorpion for Mac (build $GITHUB_RUN_NUMBER)" \
+            --notes "For Macs with an Apple chip, macOS 14 or newer. Unzip, move Ask Scorpion to Applications, then allow it in System Settings, Privacy & Security."
+      - name: Save the build report
+        if: always()
+        run: |
+          mkdir -p report
+          echo "run $GITHUB_RUN_NUMBER commit $GITHUB_SHA status ${{ job.status }}" > report/status.txt
+          cp -R report /tmp/report
+          git checkout -q --orphan ci-report
+          git rm -rqf . >/dev/null
+          cp -R /tmp/report/. .
+          git add status.txt $(ls /tmp/report)
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Build report $GITHUB_RUN_NUMBER"
+          git push -qf origin ci-report
