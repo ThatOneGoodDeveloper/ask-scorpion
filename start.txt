@@ -1,0 +1,5 @@
+engine: freefall 0.3.1
+app: still running after 12 s
+4120 /Users/runner/work/ask-scorpion/ask-scorpion/out/Ask Scorpion.app/Contents/MacOS/Freefall
+desktop picture taken
+no crash report

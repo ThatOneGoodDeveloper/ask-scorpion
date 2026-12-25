@@ -1,0 +1,5 @@
+    downloading cpython-3.13.18+20261124-aarch64-apple-darwin-install_only_stripped.tar.gz
+    runtime CPython 3.13.18 (20261124) sha256 ok
+    runtime unpacked: Python 3.13.18
+    brain installed with 53 hash-locked dependencies
+    smoke import ok (Python 3.13.18, no outside interpreter)

@@ -1,0 +1,61 @@
+--- processes
+4375 /Users/runner/work/ask-scorpion/ask-scorpion/out/Ask Scorpion.app/Contents/MacOS/Freefall
+4377 /Users/runner/work/ask-scorpion/ask-scorpion/out/Ask Scorpion.app/Contents/Resources/brain/python/bin/python3 -I -B -u -m freefall.cli serve --host 127.0.0.1 --port 8765 --app-provider fake:demo
+--- listening ports
+python3.1 4377 runner    6u  IPv4 0xf5a0e545f9632a26      0t0  TCP 127.0.0.1:8765 (LISTEN)
+--- send one instant command
+[  0.00] capture: the whole screen (every window) goes to the brain and its models; --capture app --target-app NAME sends one app only
+[  0.06] connected to brain, mode dry-run
+[  0.08] disconnected: The operation couldn’t be completed. Socket is not connected
+--- the app's permission report
+{
+  "accessibility" : false,
+  "app_path" : "\/Users\/runner\/work\/ask-scorpion\/ask-scorpion\/out\/Ask Scorpion.app",
+  "checked_at" : "2026-12-25T19:43:23Z",
+  "microphone" : "not-asked",
+  "model_key" : "not-needed",
+  "problems" : [
+    "screen-recording",
+    "accessibility"
+  ],
+  "provider" : "Demo",
+  "screen_frames_seen" : false,
+  "screen_recording" : false,
+  "version" : 1
+}
+--- engine log
+brain python: /Users/runner/work/ask-scorpion/ask-scorpion/out/Ask Scorpion.app/Contents/Resources/brain/python/bin/python3 (Python 3.13.18, bundled in Scorpion.app)
+note: your model fake:demo runs on this computer, so the safety check uses the offline 'local' checker instead of openai:gpt-6-luna (set decider to choose a hosted one)
+note: your model fake:demo runs on this computer, so push to talk does not send your voice to openai:gpt-4o-mini-transcribe: pick a speech model on this computer (Settings > Voice, or --stt parakeet:v3), or set stt to choose a hosted one
+brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:demo decider=local)
+--- doctor
+ChatGPT plan: Codex CLI not found (optional: lets Scorpion use your ChatGPT
+  plan, provider chatgpt:)
+Agent CLIs signed in on this Mac (their own status command only):
+  ChatGPT (codex): not found
+  Claude (claude): not found
+  Antigravity (agy): not found
+
+Note: The safety checker openai:gpt-6-luna has no key, so Scorpion uses the
+  offline 'local' checker. That works; set OPENAI_API_KEY for a smarter one.
+
+To fix (4):
+  1. Scorpion cannot see the screen: Screen Recording is off for Scorpion. Open
+     System Settings > Privacy & Security > Screen & System Audio Recording,
+     turn on Scorpion (not this terminal), then quit and reopen Scorpion.
+  2. Scorpion cannot read or use other apps, so no screen is sent and nothing is
+     clicked or typed: Accessibility is off for Scorpion. Open System Settings >
+     Privacy & Security > Accessibility (on macOS 27.3 and later: System & App
+     Protection Override), turn on Scorpion (not this terminal), then quit and
+     reopen Scorpion. Already on? Remove Scorpion with - and add this copy with
+     +.
+  3. No model is reachable: no API key in the environment and no local server
+     running. Pick one: export OPENROUTER_API_KEY=... (one key, many models),
+     start Ollama (ollama serve), or use your ChatGPT plan: install the Codex
+     CLI, run codex login, then --provider chatgpt:. Using the app instead?
+     Paste the key in Scorpion > Settings > Models; the app hands it only to the
+     brain it starts, not to this terminal. To try it with no model at all:
+     freefall run --provider fake:demo --text hi
+  4. Voice uses openai:gpt-4o-mini-transcribe, which needs OPENAI_API_KEY. Set
+     it, or keep the voice on this Mac with a local Whisper server: --stt
+     whisper-local (README: Voice that stays on your Mac).
